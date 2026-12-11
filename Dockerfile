@@ -21,7 +21,7 @@ COPY . .
 
 # Instala dependências (inclui Faker, usado pelo seeder)
 RUN composer config policy.advisories.block false \
-    && composer install --optimize-autoloader --no-interaction
+    && composer install --optimize-autoloader --no-interaction --no-scripts
 
 COPY docker/start.sh /start.sh
 RUN sed -i 's/\r$//' /start.sh && chmod +x /start.sh \
